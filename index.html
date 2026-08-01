@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Sorpresa Para Ti ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Fondo -->
+    <div class="background"></div>
+    
+    <!-- Estrellas -->
+    <div class="stars"></div>
+    
+    <!-- Orbes de luz -->
+    <div class="light-orb one"></div>
+    <div class="light-orb two"></div>
+    
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome">
+        <div class="intro-card">
+            <h2>✨ Una Sorpresa Especial ✨</h2>
+            <h1>Para la mujer más importante de mi vida...</h1>
+            <p>Tengo algo preparado con todo mi amor y cariño. Este pequeño detalle es solo una muestra de todo lo que siento por ti. ❤️</p>
+            <button id="openGift" onclick="enterExperience()">
+                🌹 Abrir mi regalo
+            </button>
+        </div>
+    </div>
+
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="heartsContainer" style="opacity: 0; transition: opacity 1s;">
+        <span>❤️</span>
+        <span>💕</span>
+        <span>💖</span>
+        <span>💗</span>
+        <span>💝</span>
+        <span>💘</span>
+        <span>❣️</span>
+        <span>💓</span>
+    </div>
+
+    <script>
+        function enterExperience() {
+            const welcome = document.getElementById('welcome');
+            const hearts = document.getElementById('heartsContainer');
+            
+            welcome.style.transition = 'opacity 1s ease, transform 1s ease';
+            welcome.style.opacity = '0';
+            welcome.style.transform = 'scale(1.1)';
+            
+            hearts.style.opacity = '1';
+            
+            setTimeout(() => {
+                window.location.href = 'main.html';
+            }, 1200);
+        }
+        
+        window.addEventListener('load', () => {
+            const starsContainer = document.querySelector('.stars');
+            for(let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 3}px;
+                    height: ${Math.random() * 3}px;
+                    background: white;
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random()};
+                    animation: twinkle ${2 + Math.random() * 3}s infinite;
+                `;
+                starsContainer.appendChild(star);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Reina ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body class="main-scene">
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-flower"></div>
+        <div class="loader-text">Cargando tu sorpresa...</div>
+    </div>
+
+    <div class="background"></div>
+    <div class="stars"></div>
+    <div class="light-orb one"></div>
+    <div class="light-orb two"></div>
+    <div class="scene-overlay"></div>
+    <div class="model-glow"></div>
+    
+    <div id="three-container"></div>
+    <canvas id="petalCanvas"></canvas>
+    
+    <div class="floating-hearts">
+        <span>❤️</span>
+        <span>💕</span>
+        <span>💖</span>
+        <span>💗</span>
+        <span>💝</span>
+        <span>💘</span>
+        <span>❣️</span>
+        <span>💓</span>
+    </div>
+    
+    <div class="scene-title">
+        <h1>Para Mi Reina</h1>
+        <p>Mi amor, mi vida, mi todo</p>
+    </div>
+    
+    <button class="music-button" id="musicBtn" onclick="toggleMusic()">
+        🎵
+    </button>
+    
+    <div class="message-card" id="messageCard">
+        <h1>Para mi reina, mi mujer, mi futura esposa ❤️</h1>
+        <p>
+            Gracias por llegar a mi vida y hacer cada día más hermoso.<br><br>
+            Eres mi paz, mi alegría y la persona con la que sueño compartir toda mi vida.<br><br>
+            Este pequeño detalle no alcanza para demostrar todo lo que siento por ti, pero quiero que cada vez que lo veas recuerdes cuánto te amo.<br><br>
+            <strong>Feliz Día de la Novia.</strong><br>
+            Con todo mi amor, hoy, mañana y siempre. 🌹❤️
+        </p>
+    </div>
+    
+    <div class="bottom-fade"></div>
+    
+    <div class="footer-love">
+        Te elegiría una y mil veces más • Te amo infinitamente ❤️
+    </div>
+
+    <!-- JS con rutas correctas -->
+    <script src="js/scene.js"></script>
+    <script src="js/petals.js"></script>
+    <script src="js/audio.js"></script>
+    
+    <script>
+        window.addEventListener('load', () => {
+            const starsContainer = document.querySelector('.stars');
+            for(let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 2 + 1}px;
+                    height: ${Math.random() * 2 + 1}px;
+                    background: white;
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.8 + 0.2};
+                    box-shadow: 0 0 ${Math.random() * 5}px white;
+                `;
+                starsContainer.appendChild(star);
+            }
+            
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
